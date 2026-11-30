@@ -1,0 +1,29 @@
+[workspace]
+resolver = "3"
+members = ["crates/store", "crates/scan", "crates/pdf", "crates/index", "crates/meta", "crates/llm", "crates/chooser", "crates/embed", "crates/core", "crates/agent", "crates/cli", "crates/remote", "src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+tokio = { version = "1", features = ["full"] }
+futures = "0.3"
+reqwest = { version = "0.13", default-features = false, features = ["json", "stream", "rustls"] }
+eventsource-stream = "0.2"
+async-trait = "0.1"
+tracing = "0.1"
+clap = { version = "4", features = ["derive"] }
+rusqlite = { version = "0.40", features = ["bundled"] }
+paperca-store = { path = "crates/store" }
+paperca-llm = { path = "crates/llm" }
+paperca-embed = { path = "crates/embed" }
+paperca-core = { path = "crates/core" }
+paperca-agent = { path = "crates/agent" }
+paperca-remote = { path = "crates/remote" }

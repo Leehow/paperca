@@ -1,0 +1,67 @@
+# Bundled provider registry (DESIGN §11.3). Adding a provider is mostly adding a block here.
+
+[[provider]]
+id = "deepseek"
+name = "DeepSeek"
+key_hint = "sk-"
+models_endpoint = "https://api.deepseek.com/models"
+endpoints = [
+  { protocol = "openai_chat", base_url = "https://api.deepseek.com" },
+  { protocol = "anthropic_messages", base_url = "https://api.deepseek.com/anthropic" },
+]
+quirks = { reasoning_passback = "always_with_tools", sse_comment_lines = true }
+billing = { kind = "metered", peak_hours_cn = ["09:00-12:00", "14:00-18:00"] }
+image_input = "no"   # text-only chat API
+
+[[provider]]
+id = "minimax-cn"
+name = "MiniMax M Plan (CN)"
+key_hint = "sk-cp-"
+models_endpoint = "https://api.minimax.cn/v1/models"
+endpoints = [
+  { protocol = "anthropic_messages", base_url = "https://api.minimax.cn/anthropic" },
+  { protocol = "openai_chat", base_url = "https://api.minimax.cn/v1" },
+]
+quirks = { reasoning_passback = "always", thinking_always_on = true, max_tokens_includes_thinking = true }
+billing = { kind = "subscription", windows = ["5h", "7d"] }
+
+[[provider]]
+id = "minimax-intl"
+name = "MiniMax M Plan (International)"
+key_hint = "sk-cp-"
+models_endpoint = "https://api.minimax.io/v1/models"
+endpoints = [
+  { protocol = "anthropic_messages", base_url = "https://api.minimax.io/anthropic" },
+  { protocol = "openai_chat", base_url = "https://api.minimax.io/v1" },
+]
+quirks = { reasoning_passback = "always", thinking_always_on = true, max_tokens_includes_thinking = true }
+billing = { kind = "subscription", windows = ["5h", "7d"] }
+
+[[provider]]
+id = "opencode-go"
+name = "OpenCode Go"
+models_endpoint = "https://opencode.ai/inference/go/v1/models"
+endpoints = [
+  { protocol = "openai_chat", base_url = "https://opencode.ai/inference/go/openai/v1" },
+  { protocol = "anthropic_messages", base_url = "https://opencode.ai/inference/go/anthropic/v1" },
+]
+headers = { "User-Agent" = "paperca/{version}", "x-opencode-session" = "{session_id}" }
+quirks = { reasoning_passback = "follows_upstream" }
+billing = { kind = "subscription", windows = ["5h", "7d", "30d"] }
+
+[[provider]]
+id = "google"
+name = "Google Gemini"
+key_hint = "AIza"
+models_endpoint = "https://generativelanguage.googleapis.com/v1beta/openai/models"
+endpoints = [{ protocol = "openai_chat", base_url = "https://generativelanguage.googleapis.com/v1beta/openai" }]
+billing = { kind = "metered" }
+image_input = "yes"
+
+[[provider]]
+id = "local"
+name = "本地（llama.cpp）"
+requires_key = false
+models_endpoint = "http://127.0.0.1:18431/v1/models"
+endpoints = [{ protocol = "openai_chat", base_url = "http://127.0.0.1:18431/v1" }]
+billing = { kind = "local" }

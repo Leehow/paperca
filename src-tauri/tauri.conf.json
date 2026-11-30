@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Paperca",
+  "version": "0.1.0",
+  "identifier": "com.leehow.paperca",
+  "build": {
+    "beforeBuildCommand": { "script": "corepack pnpm run build", "cwd": "../ui" },
+    "frontendDist": "../ui/dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Paperca",
+        "width": 1120,
+        "height": 760,
+        "minWidth": 760,
+        "minHeight": 560
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: paper: http://paper.localhost; font-src 'self' data: blob:; connect-src 'self' ipc: http://ipc.localhost paper: http://paper.localhost; frame-src paper: http://paper.localhost; object-src paper: http://paper.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "category": "Productivity",
+    "license": "Apache-2.0"
+  }
+}

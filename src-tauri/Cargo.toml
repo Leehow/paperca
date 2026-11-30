@@ -1,0 +1,34 @@
+[package]
+name = "paperca-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Paperca desktop app"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+paperca-core = { workspace = true }
+paperca-agent = { workspace = true }
+paperca-llm = { workspace = true }
+paperca-store = { workspace = true }
+paperca-remote = { workspace = true }
+# unstable: child webviews in the main window (the built-in browser).
+tauri = { version = "2", features = ["unstable"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+serde = { workspace = true }
+serde_json = { workspace = true }
+futures = { workspace = true }
+tokio = { workspace = true }
+base64 = "0.23"
+
+[target.'cfg(windows)'.dependencies]
+# Opening files and links with their default app (src/commands.rs).
+windows = { version = "0.62", features = ["Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# Measuring the native view layout for the built-in browser (src/browser.rs).
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", features = ["NSGeometry"] }

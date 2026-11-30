@@ -1,0 +1,23 @@
+[Unit]
+Description=Paperca remote relay (Host API v2, PipiUI relay program)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=paperca-relay
+Group=paperca-relay
+WorkingDirectory=/opt/paperca-relay
+EnvironmentFile=/etc/paperca-relay.env
+ExecStart=/opt/node22/bin/node /opt/paperca-relay/dist/tunnel-server.js
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/paperca-relay
+RestrictAddressFamilies=AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

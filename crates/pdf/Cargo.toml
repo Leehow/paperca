@@ -1,0 +1,28 @@
+[package]
+name = "paperca-pdf"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+serde = { workspace = true }
+regex = "1"
+pdf-inspector = { version = "1.25", default-features = false }
+png = "0.18"
+lopdf = "0.45"
+
+# T1 OCR (DESIGN §7.3): Apple Vision on a CoreGraphics rendering. System frameworks, no model files.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSString", "NSDictionary", "NSError", "NSValue", "NSAutoreleasePool"] }
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFCGTypes"] }
+objc2-core-graphics = { version = "0.3", default-features = false, features = ["std", "CGPDFDocument", "CGPDFPage", "CGContext", "CGBitmapContext", "CGColorSpace", "CGImage", "CGAffineTransform", "CGDataProvider"] }
+objc2-vision = { version = "0.3", default-features = false, features = ["std", "VNRequest", "VNRequestHandler", "VNRecognizeTextRequest", "VNObservation", "VNTypes", "objc2-core-graphics", "objc2-core-foundation"] }
+
+# T1 OCR and page pictures on Windows: Windows.Data.Pdf + Windows.Media.Ocr (system components).
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Data_Pdf", "Foundation", "Foundation_Collections", "Globalization", "Graphics_Imaging", "Media_Ocr", "Storage", "Storage_Streams", "UI", "Win32_System_Com", "Win32_System_WinRT"] }
+
+[dev-dependencies]
+tempfile = "3"

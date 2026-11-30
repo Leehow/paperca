@@ -1,0 +1,22 @@
+[package]
+name = "paperca-scan"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+walkdir = "2"
+sha2 = "0.10"
+rayon = "1"
+plist = "1"
+dirs = "6"
+
+[target.'cfg(unix)'.dependencies]
+xattr = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
+
+[dev-dependencies]
+tempfile = "3"

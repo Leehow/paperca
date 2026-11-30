@@ -1,0 +1,23 @@
+[package]
+name = "paperca-llm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = { workspace = true }
+tokio = { workspace = true }
+futures = { workspace = true }
+reqwest = { workspace = true }
+eventsource-stream = { workspace = true }
+dirs = "6"
+base64 = "0.23"
+
+# Windows: follow the system proxy (Internet Settings), as WebView2 and every other app there
+# do; without it Gemini timed out on a machine whose only route out is the configured proxy
+# (2026-10-29). Turned on here, it applies to every crate's reqwest client (features unify).
+[target.'cfg(windows)'.dependencies]
+reqwest = { workspace = true, features = ["system-proxy"] }

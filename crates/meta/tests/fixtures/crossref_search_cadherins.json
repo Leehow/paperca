@@ -1,0 +1,262 @@
+{
+ "status": "ok",
+ "message-type": "work-list",
+ "message": {
+  "total-results": 2,
+  "items": [
+   {
+    "DOI": "10.1016/j.example.2010.01.001",
+    "type": "journal-article",
+    "title": [
+     "Desmosomal cadherins in epidermal disease: a review"
+    ],
+    "author": [
+     {
+      "given": "Jane Q.",
+      "family": "Doe",
+      "sequence": "first"
+     }
+    ],
+    "container-title": [
+     "Example Reviews"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2010,
+       3,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "indexed": {
+     "date-parts": [
+      [
+       2026,
+       10,
+       6
+      ]
+     ],
+     "date-time": "2026-10-06T14:24:49Z",
+     "timestamp": 1791296689380,
+     "version": "4.1.0"
+    },
+    "reference-count": 38,
+    "publisher": "Springer Science and Business Media LLC",
+    "issue": "7171",
+    "license": [
+     {
+      "start": {
+       "date-parts": [
+        [
+         2007,
+         12,
+         1
+        ]
+       ],
+       "date-time": "2007-12-01T00:00:00Z",
+       "timestamp": 1196467200000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "http://www.springer.com/tdm"
+     }
+    ],
+    "content-domain": {
+     "domain": [],
+     "crossmark-restriction": false
+    },
+    "short-container-title": [
+     "Nature"
+    ],
+    "published-print": {
+     "date-parts": [
+      [
+       2007,
+       12
+      ]
+     ]
+    },
+    "DOI": "10.1038/nature05994",
+    "type": "journal-article",
+    "created": {
+     "date-parts": [
+      [
+       2007,
+       12,
+       5
+      ]
+     ],
+     "date-time": "2007-12-05T13:34:15Z",
+     "timestamp": 1196861655000
+    },
+    "page": "832-837",
+    "source": "Crossref",
+    "is-referenced-by-count": 269,
+    "title": [
+     "The molecular architecture of cadherins in native epidermal desmosomes"
+    ],
+    "prefix": "10.1038",
+    "volume": "450",
+    "author": [
+     {
+      "given": "Ashraf",
+      "family": "Al-Amoudi",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Daniel Castaño",
+      "family": "Díez",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Matthew J.",
+      "family": "Betts",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Achilleas S.",
+      "family": "Frangakis",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "member": "297",
+    "container-title": [
+     "Nature"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+     {
+      "URL": "http://www.nature.com/articles/nature05994.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+     },
+     {
+      "URL": "http://www.nature.com/articles/nature05994",
+      "content-type": "text/html",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+     },
+     {
+      "URL": "http://www.nature.com/articles/nature05994.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+     }
+    ],
+    "deposited": {
+     "date-parts": [
+      [
+       2023,
+       5,
+       18
+      ]
+     ],
+     "date-time": "2023-05-18T14:06:03Z",
+     "timestamp": 1684418763000
+    },
+    "score": 1,
+    "resource": {
+     "primary": {
+      "URL": "https://www.nature.com/articles/nature05994"
+     }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+     "date-parts": [
+      [
+       2007,
+       12
+      ]
+     ]
+    },
+    "references-count": 38,
+    "journal-issue": {
+     "issue": "7171",
+     "published-print": {
+      "date-parts": [
+       [
+        2007,
+        12
+       ]
+      ]
+     }
+    },
+    "alternative-id": [
+     "BFnature05994"
+    ],
+    "URL": "https://doi.org/10.1038/nature05994",
+    "relation": {
+     "has-review": [
+      {
+       "id-type": "doi",
+       "id": "10.3410/f.1098782.554913",
+       "asserted-by": "object"
+      },
+      {
+       "id-type": "doi",
+       "id": "10.3410/f.1098782.553717",
+       "asserted-by": "object"
+      }
+     ]
+    },
+    "ISSN": [
+     "0028-0836",
+     "1476-4687"
+    ],
+    "issn-type": [
+     {
+      "value": "0028-0836",
+      "type": "print"
+     },
+     {
+      "value": "1476-4687",
+      "type": "electronic"
+     }
+    ],
+    "subject": [],
+    "published": {
+     "date-parts": [
+      [
+       2007,
+       12
+      ]
+     ]
+    }
+   }
+  ]
+ }
+}

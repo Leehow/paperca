@@ -1,0 +1,13 @@
+/target
+node_modules/
+/ui/dist
+/ui/dist-remote
+.DS_Store
+*.db
+*.db-wal
+*.db-shm
+.env*
+.claude/worktrees/
+/src-tauri/gen/
+/ui/public/pdfjs
+/dist-win

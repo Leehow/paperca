@@ -1,0 +1,38 @@
+[package]
+name = "paperca-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+paperca-store = { workspace = true }
+paperca-llm = { workspace = true }
+paperca-scan = { path = "../scan" }
+paperca-pdf = { path = "../pdf" }
+paperca-meta = { path = "../meta" }
+paperca-index = { path = "../index" }
+paperca-chooser = { path = "../chooser" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+futures = { workspace = true }
+tokio = { workspace = true }
+paperca-embed = { workspace = true }
+tracing = { workspace = true }
+libc = "0.2"
+plist = "1"
+dirs = "6"
+
+[target.'cfg(unix)'.dependencies]
+xattr = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_UI_Shell"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSFileManager", "NSURL", "NSError", "NSString"] }
+
+[dev-dependencies]
+tempfile = "3"
+lopdf = "0.45"

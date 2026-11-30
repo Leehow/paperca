@@ -1,0 +1,18 @@
+[package]
+name = "paperca-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "paperca"
+path = "src/main.rs"
+
+[dependencies]
+paperca-core = { workspace = true }
+paperca-agent = { workspace = true }
+paperca-llm = { workspace = true }
+paperca-store = { workspace = true }
+paperca-scan = { path = "../scan" }
+clap = { workspace = true }
+tokio = { workspace = true }

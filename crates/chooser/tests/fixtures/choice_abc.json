@@ -1,0 +1,7 @@
+{"tokens_evaluated": 120, "tokens_cached": 100,
+ "completion_probabilities": [{"id": 1, "token": " A", "logprob": -0.5, "top_logprobs": [
+  {"id": 1, "token": " A", "logprob": -0.5},
+  {"id": 2, "token": "A", "logprob": -1.5},
+  {"id": 3, "token": "B", "logprob": -2.0},
+  {"id": 4, "token": "The", "logprob": -3.0},
+  {"id": 5, "token": "C", "logprob": -4.0}]}]}

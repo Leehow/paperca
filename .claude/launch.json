@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ui-mock",
+      "runtimeExecutable": "corepack",
+      "runtimeArgs": ["pnpm", "--dir", "ui", "dev"],
+      "port": 1420
+    }
+  ]
+}

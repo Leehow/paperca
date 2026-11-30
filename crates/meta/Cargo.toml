@@ -1,0 +1,19 @@
+[package]
+name = "paperca-meta"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+paperca-store = { workspace = true }
+reqwest = { workspace = true }
+futures = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+quick-xml = "0.39"
+strsim = "0.11"
+sha2 = "0.10"
+unicode-normalization = "0.1"
